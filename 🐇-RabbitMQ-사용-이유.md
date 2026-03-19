@@ -1,5 +1,3 @@
-# RabbitMQ 사용 이유
-
 ## RabbitMQ가 OTT 트랜스코딩에 적합한 이유
 
 ### RabbitMQ의 핵심 특성
