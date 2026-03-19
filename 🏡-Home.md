@@ -12,20 +12,21 @@
 
 <br>
 
-## 서비스 기획 배경
+## 👨‍⚕️ 서비스 기획 배경
 현대 OTT 사용자는 방대한 콘텐츠 속에서 무엇을 볼지 결정하는 데 피로감을 느낍니다. 
 <br>
 O+T는 매력적인 숏폼(Short-form) 콘텐츠를 선행 제공하고, 사용자의 흥미가 유발된 순간 본편(Long-form)으로의 즉각적인 전환(CTA)을 지원하여 끊김 없는 시청 경험을 제공합니다.       
 
-<br
-## 기술 스택
-   * Backend: Java 21, Spring Boot 3.x, QueryDSL, FastAPI (Python)
-   * Database: MySQL 8.0 (RDS)
-   * Media: FFmpeg, HLS (Adaptive Bitrate Streaming)
-   * Infra: AWS (EC2, S3, SQS, Lambda, ALB, VPC Endpoint)
-   * Observability: Prometheus, Grafana, Loki
+<br>
 
+## 🛠 기술 스택
+   * **Backend:** Java 21, Spring Boot 3.x, QueryDSL, FastAPI (Python)
+   * **Database:** MySQL 8.0 (RDS)
+   * **Media:** FFmpeg, HLS (Adaptive Bitrate Streaming)
+   * **Infra:** AWS (EC2, S3, SQS, Lambda, ALB, VPC Endpoint)
+   * **Observability:** Prometheus, Grafana, Loki
 
+<br>
 
 ## 📚 위키 목차
 
