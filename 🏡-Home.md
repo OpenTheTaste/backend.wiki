@@ -23,7 +23,7 @@ O+T는 매력적인 숏폼(Short-form) 콘텐츠를 선행 제공하고, 사용�
    * **Backend:** Java 21, Spring Boot 3.x, QueryDSL, FastAPI (Python)
    * **Database:** MySQL 8.0 (RDS)
    * **Media:** FFmpeg, HLS (Adaptive Bitrate Streaming)
-   * **Infra:** AWS (EC2, S3, SQS, Lambda, ALB, VPC Endpoint)
+   * **Infra:** AWS (EC2, S3, Lambda, ALB, ECS, ASG, NAT, CloudFront(CDN), Route53), RabbitMQ
    * **Observability:** Prometheus, Grafana, Loki
 
 <br>
