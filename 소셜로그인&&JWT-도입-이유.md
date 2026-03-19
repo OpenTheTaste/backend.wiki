@@ -48,47 +48,8 @@ O+T는 **카카오 OAuth2 로그인 + JWT 기반 인증**을 사용합니다.
 
 ## 2. 카카오 로그인 전체 플로우
 
-```
-사용자                   백엔드 (api-user)              카카오 인증 서버
-  │                           │                              │
-  │── GET /oauth2/authorization/kakao ──▶│                  │
-  │                           │                              │
-  │                     스프링 시큐리티가                      │
-  │                     인가 요청 URL 구성                     │
-  │◀──── 302 Redirect ────────│                              │
-  │                                                          │
-  │─────────── https://kauth.kakao.com/oauth/authorize ─────▶│
-  │                                                          │
-  │◀───── 카카오 로그인 페이지 응답 ──────────────────────────│
-  │                                                          │
-  │──────── 사용자 로그인 + 동의 (닉네임, 이메일) ──────────────▶│
-  │                                                          │
-  │◀── 302 Redirect + 인가코드 ──────────────────────────────│
-  │    (GET /login/oauth2/code/kakao?code=xxxxx)             │
-  │                                                          │
-  │──── GET /login/oauth2/code/kakao?code=xxxxx ───▶│        │
-  │                           │                              │
-  │              OAuth2LoginAuthenticationFilter가           │
-  │              인가코드 → Access Token 자동 교환 ────────────▶│
-  │                           │                              │
-  │                           │◀────── 카카오 Access Token ──│
-  │                           │                              │
-  │                    user-info-uri로 사용자 정보 조회 ────────▶│
-  │                           │◀──── 유저 정보(id, 닉네임, 이메일)│
-  │                           │                              │
-  │              CustomOAuth2UserService.loadUser()          │
-  │              → DB 조회 / 신규 회원이면 INSERT             │
-  │              → OAuth2User에 memberId, isNewMember 적재   │
-  │                           │
-  │              OAuth2SuccessHandler.onAuthenticationSuccess()
-  │              → Access Token (30분) 생성                  │
-  │              → Refresh Token (14일) 생성                 │
-  │              → Refresh Token DB 저장                     │
-  │              → CloudFront Signed Cookie 발급             │
-  │              → 쿠키에 토큰 적재 후 프론트로 Redirect        │
-  │                           │
-  │◀── 302 Redirect + Set-Cookie (accessToken, refreshToken) │
-```
+<img width="600" height="800" alt="image (9)" src="https://github.com/user-attachments/assets/b52e366c-04b1-483f-8aad-7c39c3e1911b" />
+
 
 ---
 
