@@ -33,7 +33,7 @@ O+T는 매력적인 숏폼(Short-form) 콘텐츠를 선행 제공하고, 사용�
 
 ### 1. 🏗 Architecture
 * [시스템 전체 인프라 설계도](System-Architecture)
-* [트랜스코딩 프로세스](🎥 트랜스코딩 구조)
+* [트랜스코딩 프로세스](sas)
 
 ### 2. 💾 Database
 * [데이터베이스 ERD 및 모델링](Database-ERD)
