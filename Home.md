@@ -1,4 +1,3 @@
-Welcome to the backend wiki!
 <div align="center">
   <img width="854" height="480" alt="메인" src="https://github.com/user-attachments/assets/9ebf6899-4d90-4158-aef9-a37ee5234140" />
 </div>
@@ -37,12 +36,10 @@ O+T는 매력적인 숏폼(Short-form) 콘텐츠를 선행 제공하고, 사용�
 * [🎥 트랜스코딩 상태 관리](🎥-트랜스코딩-상태-관리)
 * [🎥 트랜스코딩 예외 처리](🎥-트랜스코딩-예외-처리)
 
-
 ### 2. 💾 데이터베이스
 * [데이터베이스 ERD 및 모델링](Database-ERD)
  
-
-### 4. 💻 기술 도입
+### 3. 💻 기술 도입
 * [🐇 RabbitMQ 사용 이유](🐇-RabbitMQ-사용-이유)
 * [📂 멀티모듈 & 아키텍처](📂-멀티모듈-&-아키텍처)
 * [🤷 소셜 로그인 & JWT 도입 이유](🤷-소셜-로그인-&-JWT-도입-이유)
