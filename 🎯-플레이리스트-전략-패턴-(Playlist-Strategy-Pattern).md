@@ -13,6 +13,8 @@
 ## 도입 배경
 
 홈 화면에는 여러 종류의 플레이리스트가 존재합니다.
+<img width="1650" height="514" alt="image" src="https://github.com/user-attachments/assets/33b68997-5991-4e40-b15d-f0eff5f84dd1" />
+
 
 - 인기 차트 (TRENDING)
 - 개인화 추천 (RECOMMEND)
@@ -23,8 +25,11 @@
 
 초기에는 `ContentSource` Enum을 `switch`문으로 분기하는 방식을 고려했지만, 진입점이 늘어날수록 서비스 클래스가 비대해지는 문제가 있었습니다. 이를 해결하기 위해 **전략 패턴(Strategy Pattern)** 을 도입하여 각 진입점의 조회 로직을 독립 클래스로 분리했습니다.
 
-> 📸 **[이미지 첨부 권장]** 홈 화면 UI 캡처를 넣으면 "어떤 섹션이 어떤 전략에 해당하는지" 직관적으로 파악할 수 있습니다.  
-> 예: 인기 차트 섹션 → TRENDING, "OO님을 위한 추천" 섹션 → RECOMMEND 등을 UI에 표시해서 첨부해 주세요.
+
+<img width="1872" height="936" alt="image" src="https://github.com/user-attachments/assets/f48e59b8-720b-4fcf-ab68-b0f3f8a24395" />
+<img width="1824" height="718" alt="image" src="https://github.com/user-attachments/assets/e24c5a85-7fe9-45e8-a648-35e921881500" />
+
+
 
 ---
 
@@ -344,7 +349,13 @@ boolean isHomeScreen = (condition.getExcludeMediaId() == null);
 | 홈 화면 | null | 50개 풀링 후 셔플, offset=0 고정 |
 | 상세 페이지 재생목록 | 현재 영상 ID | 페이지 오프셋 기반 무한 스크롤 |
 
-> 📸 **[이미지 첨부 권장]** 홈 화면과 상세 페이지 재생목록 UI 캡처를 나란히 첨부하면 차이가 명확하게 전달됩니다.
+<img width="1817" height="339" alt="image" src="https://github.com/user-attachments/assets/43c51d94-51b9-4b77-8307-0cf6ae18e761" />
+
+
+<img width="1856" height="916" alt="image" src="https://github.com/user-attachments/assets/a3d92519-7364-48a2-9a9c-683c616e313a" />
+
+
+
 
 ---
 
