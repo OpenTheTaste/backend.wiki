@@ -60,33 +60,44 @@
 
 ```mermaid
 graph TD
-    subgraph "AI 구현 1 — 태깅"
-        Upload["콘텐츠 업로드\n(BackOfficeContentsWriter)"]
-        TagEvent["AiTaggingRequestedEvent\n발행"]
-        TagAsync["AITaggingAsyncService\n@Async + @TransactionalEventListener"]
-        TagFastAPI["FastAPI\nPOST /tagging\n(NLP 모델 추론)"]
-        MediaMoodTag["media_mood_tag\n태그 저장"]
-    end
+    Upload["📤 콘텐츠 업로드\nBackOfficeContentsWriter"]
+    TagEvent["📢 AiTaggingRequestedEvent 발행"]
+    TagAsync["⚡ AITaggingAsyncService\n@Async + @TransactionalEventListener"]
+    TagFastAPI["🐍 FastAPI POST /tagging\nNLP 모델 추론"]
+    MediaMoodTag["💾 media_mood_tag 태그 저장"]
 
-    subgraph "AI 구현 2 — 환기"
-        WatchHistory["시청 이력 기록\nPUT /watch-history"]
-        RefreshEvent["WatchHistoryCreatedEvent\n발행"]
-        RefreshAsync["MoodRefreshEventListener\n@Async + @TransactionalEventListener"]
-        Gate1["1차 관문\n6시간 쿨다운 체크"]
-        Gate2["2차 관문\n72시간 내 3연속\n동일 감정 그룹 판정"]
-        RefreshFastAPI["FastAPI\nPOST /recommend/mood-refresh/target\n(MLP 모델 추론)"]
-        GeminiAPI["Gemini API\n공감 문구 생성"]
-        RefreshCard["member_mood_refresh\n환기 카드 저장"]
-    end
+    WatchHistory["▶️ PUT /watch-history\n시청 이력 기록"]
+    RefreshEvent["📢 WatchHistoryCreatedEvent 발행"]
+    RefreshAsync["⚡ MoodRefreshEventListener\n@Async + @TransactionalEventListener"]
+    Gate1{"🔒 1차 관문\n6시간 쿨다운 체크"}
+    Gate2{"🔒 2차 관문\n72시간 내 3연속\n동일 감정 그룹 판정"}
+    RefreshFastAPI["🐍 FastAPI POST /mood-refresh/target\nMLP 모델 추론"]
+    GeminiAPI["✨ Gemini API\n공감 문구 생성"]
+    RefreshCard["💾 member_mood_refresh\n환기 카드 저장"]
 
     Upload --> TagEvent --> TagAsync --> TagFastAPI --> MediaMoodTag
-    WatchHistory --> RefreshEvent --> RefreshAsync
-    RefreshAsync --> Gate1
+
+    WatchHistory --> RefreshEvent --> RefreshAsync --> Gate1
     Gate1 -- "통과" --> Gate2
-    Gate1 -- "6시간 미경과 → 종료" --> End1[" "]
-    Gate2 -- "3연속 동일 그룹 → 통과" --> RefreshFastAPI
-    Gate2 -- "조건 미충족 → 종료" --> End2[" "]
+    Gate1 -- "6시간 미경과" --> STOP1["❌ 종료"]
+    Gate2 -- "3연속 동일 그룹" --> RefreshFastAPI
+    Gate2 -- "조건 미충족" --> STOP2["❌ 종료"]
     RefreshFastAPI --> GeminiAPI --> RefreshCard
+
+    style Upload fill:#dbeafe,stroke:#3b82f6
+    style TagEvent fill:#dbeafe,stroke:#3b82f6
+    style TagAsync fill:#dbeafe,stroke:#3b82f6
+    style TagFastAPI fill:#dbeafe,stroke:#3b82f6
+    style MediaMoodTag fill:#dbeafe,stroke:#3b82f6
+
+    style WatchHistory fill:#dcfce7,stroke:#22c55e
+    style RefreshEvent fill:#dcfce7,stroke:#22c55e
+    style RefreshAsync fill:#dcfce7,stroke:#22c55e
+    style Gate1 fill:#dcfce7,stroke:#22c55e
+    style Gate2 fill:#dcfce7,stroke:#22c55e
+    style RefreshFastAPI fill:#dcfce7,stroke:#22c55e
+    style GeminiAPI fill:#dcfce7,stroke:#22c55e
+    style RefreshCard fill:#dcfce7,stroke:#22c55e
 ```
 
 ---
