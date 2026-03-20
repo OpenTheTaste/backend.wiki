@@ -13,8 +13,7 @@
 ## 도입 배경
 
 홈 화면에는 여러 종류의 플레이리스트가 존재합니다.
-<img width="1650" height="514" alt="image" src="https://github.com/user-attachments/assets/33b68997-5991-4e40-b15d-f0eff5f84dd1" />
-
+![홈 화면 플레이리스트](https://github.com/user-attachments/assets/33b68997-5991-4e40-b15d-f0eff5f84dd1)
 
 - 인기 차트 (TRENDING)
 - 개인화 추천 (RECOMMEND)
@@ -26,8 +25,9 @@
 초기에는 `ContentSource` Enum을 `switch`문으로 분기하는 방식을 고려했지만, 진입점이 늘어날수록 서비스 클래스가 비대해지는 문제가 있었습니다. 이를 해결하기 위해 **전략 패턴(Strategy Pattern)** 을 도입하여 각 진입점의 조회 로직을 독립 클래스로 분리했습니다.
 
 
-<img width="1872" height="936" alt="image" src="https://github.com/user-attachments/assets/f48e59b8-720b-4fcf-ab68-b0f3f8a24395" />
-<img width="1824" height="718" alt="image" src="https://github.com/user-attachments/assets/e24c5a85-7fe9-45e8-a648-35e921881500" />
+![인기차트/OO님이 좋아하실 만한 콘텐츠](https://github.com/user-attachments/assets/f48e59b8-720b-4fcf-ab68-b0f3f8a24395)
+![시청이력/Top3태그별 리스트](https://github.com/user-attachments/assets/e24c5a85-7fe9-45e8-a648-35e921881500)
+
 
 
 
@@ -254,7 +254,18 @@ if (source == ContentSource.SEARCH && condition.getExcludeMediaId() != null) {
 
 ---
 
+
+
 ## 새 전략 추가하는 법
+
+전략 패턴을 도입한 가장 큰 이점이 바로 여기에 있습니다.  
+새로운 플레이리스트 진입점이 생겨도 **기존 코드를 전혀 수정하지 않고** 전략 클래스 하나만 추가하면 됩니다.
+
+`PlaylistStrategyService`는 `Map<String, PlaylistStrategy>`를 스프링으로부터 주입받기 때문에,
+`@Component("키이름")`으로 등록된 새 전략은 **서버 재시작 시 자동으로 맵에 포함**됩니다.
+이는 OCP(개방-폐쇄 원칙) — *확장에는 열려 있고, 수정에는 닫혀 있어야 한다* — 를 그대로 따른 구조입니다.
+
+
 
 예시: `LATEST` (최신 업로드 순) 전략을 추가하는 경우
 
@@ -308,6 +319,10 @@ public ResponseEntity<...> getLatestPlaylists(...) {
 
 ---
 
+반대로 전략 패턴 없이 `switch`문으로 구현했다면, 새 진입점이 생길 때마다
+`PlaylistStrategyService` 내부의 분기문을 직접 열어야 했을 것입니다.
+
+
 ## 주의사항 & 설계 결정
 
 ### `@Component` 빈 이름 = `ContentSource` Enum 이름 (강결합 주의)
@@ -349,10 +364,12 @@ boolean isHomeScreen = (condition.getExcludeMediaId() == null);
 | 홈 화면 | null | 50개 풀링 후 셔플, offset=0 고정 |
 | 상세 페이지 재생목록 | 현재 영상 ID | 페이지 오프셋 기반 무한 스크롤 |
 
-<img width="1817" height="339" alt="image" src="https://github.com/user-attachments/assets/43c51d94-51b9-4b77-8307-0cf6ae18e761" />
+#### 홈 호면 태그별 리스트
+![태그별 리스트](https://github.com/user-attachments/assets/43c51d94-51b9-4b77-8307-0cf6ae18e761)
 
+#### 위 섹션에서 미디어 클릭 시 넘어가는 상세 페이지의 재생목록
+![해당 태그로 진입시 재생목록](https://github.com/user-attachments/assets/a3d92519-7364-48a2-9a9c-683c616e313a)
 
-<img width="1856" height="916" alt="image" src="https://github.com/user-attachments/assets/a3d92519-7364-48a2-9a9c-683c616e313a" />
 
 
 
@@ -395,3 +412,6 @@ flowchart LR
 `/playlists/tags/top` 엔드포인트는 미디어 목록 외에 **태그/카테고리 정보**도 함께 반환합니다.  
 이는 프론트엔드에서 *"OO님이 좋아하는 #스릴러 드라마"* 형태의 섹션 제목을 렌더링하기 위한 것으로,  
 `PlaylistStrategyService.getTopTagPlaylistWithMetadata()`에서 별도로 처리합니다.
+![](https://github.com/user-attachments/assets/038bec9a-b1bd-4612-b2f3-f908fcc57b48)
+
+
