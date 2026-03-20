@@ -74,8 +74,6 @@
 - 시청 이력 개수 대비 북마크 수의 비율이 높은 수
     - 시청 이력이 없는 미디어(시리즈/콘텐츠) 제외
 
----
-
 **정의**
 
 시청이력이 없는 미디어 제외 → bookmark_count / viewer_count
@@ -122,8 +120,6 @@ UNION 후 PERCENT_RANK() OVER (ORDER BY mania_ratio)을 적용한다.
 - media의 CREATED_AT 기준
     - 업로드 → DB INSERT → 트랜스코딩 이므로 상태 확인 후 트랜스코딩까지 끝난 미디어에만 적용
 
----
-
 ```sql
  SELECT m.id AS media_id,
          ROUND(PERCENT_RANK() OVER (ORDER BY m.created_date) * 100, 2) AS recency
@@ -146,7 +142,6 @@ PERCENT_RANK 자체가 상대 순위이므로, 콘텐츠가 추가될수록 옛�
 - (시청 이력의) 업데이트 횟수 (B)
 - B / A + B
 
----
 
 ```sql
 -- A = 고유 시청자 수 (playback 기준)
