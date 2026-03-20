@@ -1,7 +1,6 @@
 ## 화면
 ### [커스텀 설정 화면] & [커스텀 설정 반영된 추천 리스트 제공 화면]
-
-| <img width="512.4" height="288" alt="image" src="https://github.com/user-attachments/assets/1135e202-2bb9-465b-8e6d-0f0c6e10749c" /> | <img width="512.4" height="288" alt="image" src="https://github.com/user-attachments/assets/f9cc3a28-8b03-42ea-9ea3-1586f60c48a1" /> |
+<img width="512.4" height="288" alt="image" src="https://github.com/user-attachments/assets/1135e202-2bb9-465b-8e6d-0f0c6e10749c" /> <img width="512.4" height="288" alt="image" src="https://github.com/user-attachments/assets/f9cc3a28-8b03-42ea-9ea3-1586f60c48a1" />
 
 
 ## 커스텀 설정 값 소개
