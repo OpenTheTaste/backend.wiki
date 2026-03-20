@@ -1,5 +1,3 @@
-# 플레이리스트 전략 패턴 (Playlist Strategy Pattern)
-
 ## 목차
 
 1. [도입 배경](#도입-배경)
@@ -386,5 +384,3 @@ flowchart LR
 `/playlists/tags/top` 엔드포인트는 미디어 목록 외에 **태그/카테고리 정보**도 함께 반환합니다.  
 이는 프론트엔드에서 *"OO님이 좋아하는 #스릴러 드라마"* 형태의 섹션 제목을 렌더링하기 위한 것으로,  
 `PlaylistStrategyService.getTopTagPlaylistWithMetadata()`에서 별도로 처리합니다.
-
-> 📸 **[이미지 첨부 권장]** 홈 화면에서 태그 섹션 제목이 실제로 어떻게 표시되는지 UI 스크린샷을 첨부해 주세요.
